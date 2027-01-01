@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nainikaa's Store | Groceries & Everyday Essentials</title>
+<style>
+:root{--green:#166534;--lime:#e9f8e7;--ink:#172b25;--muted:#64756d;--orange:#f59e0b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f7faf6;color:var(--ink)}
+.strip{background:var(--green);color:white;text-align:center;padding:9px;font-size:13px}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+header{background:white;box-shadow:0 2px 15px #13371e15;position:sticky;top:0;z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 20px}
+.logo{font-size:26px;font-weight:900;color:var(--green);text-decoration:none}
+.logo span{color:var(--orange)}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:#33463d;text-decoration:none;font-weight:700;font-size:14px}
+nav a:hover{color:var(--green)}
+.pill{background:#eaf7e8;color:var(--green);border-radius:40px;padding:10px 15px;font-size:13px;font-weight:700}
+.hero{margin:28px auto 38px;background:linear-gradient(110deg,#e3f5d6,#fef3d7);border-radius:26px;padding:50px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;min-height:330px;overflow:hidden}
+.eyebrow{color:#287843;text-transform:uppercase;letter-spacing:2px;font-weight:800;font-size:13px}
+.hero h1{font-size:clamp(35px,5vw,62px);line-height:1.08;margin:15px 0}
+.hero p{line-height:1.7;color:#506b56;max-width:510px}
+.btn{display:inline-block;background:var(--green);color:white;padding:14px 24px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:10px}
+.hero-art{font-size:clamp(80px,14vw,170px);text-align:center;filter:drop-shadow(0 14px 9px #244f2825)}
+h2{font-size:28px;margin:0 0 8px}
+.section{padding:22px 0 38px}
+.sub{color:var(--muted);margin:0 0 23px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.category{background:white;border-radius:18px;padding:23px 12px;text-align:center;box-shadow:0 5px 22px #152d1810;text-decoration:none;color:var(--ink);transition:transform .2s}
+.category:hover,.product:hover{transform:translateY(-4px)}
+.category .emoji{font-size:48px;display:block;margin-bottom:10px}
+.category b{font-size:15px}
+.offers{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.offer{padding:25px;border-radius:18px;background:#fff1cd;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.offer:nth-child(2){background:#dcf3ed}
+.offer strong{font-size:23px}
+.offer span{font-size:62px}
+.offer p{color:#52655b}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{background:white;border:1px solid #e5eee5;border-radius:20px;overflow:hidden;transition:transform .2s;box-shadow:0 4px 18px #142b1710}
+.visual{height:145px;background:linear-gradient(135deg,#f0f8e9,#e9f0d9);display:flex;justify-content:center;align-items:center;font-size:78px;overflow:hidden}
+.product:nth-child(2n) .visual{background:linear-gradient(135deg,#fff4df,#f9e8c8)}
+.visual img{width:100%;height:100%;object-fit:cover;display:block}
+.product .info{padding:18px}
+.tag{font-size:11px;color:#247447;background:#e4f5e8;padding:5px 9px;border-radius:20px;font-weight:bold}
+.product h3{font-size:17px;margin:13px 0 6px}
+.small{font-size:13px;color:var(--muted)}
+.price{font-size:21px;font-weight:800;margin-top:15px}
+.price del{font-size:13px;color:#99a39b;font-weight:400;margin-left:5px}
+.notice{margin-top:12px;color:#536b58;font-size:13px}
+.about{background:#e9f6e9;border-radius:22px;padding:35px;display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.about p{line-height:1.8;color:#4f6658}
+.about ul{line-height:2.2;padding-left:20px}
+footer{background:#102c20;color:#dce9df;margin-top:50px;padding:35px 0}
+footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer h3{color:white}
+footer p{line-height:1.7;font-size:14px}
+footer a{color:#b9e4c1}
+section{scroll-margin-top:95px}
+@media(max-width:800px){
+  .grid,.categories{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:30px;grid-template-columns:1fr}
+  .hero-art{font-size:90px}
+  .offers,.about{grid-template-columns:1fr}
+  nav{gap:10px}
+  .pill{display:none}
+}
+@media(max-width:460px){
+  .nav{flex-direction:column;align-items:flex-start}
+  .nav nav{gap:13px}
+  .hero{margin-top:15px}
+  .grid{gap:10px}
+  .visual{height:110px;font-size:55px}
+  .product .info{padding:12px}
+  .product h3{font-size:15px}
+  .offer span{font-size:43px}
+  .categories{gap:10px}
+}
+
+/* Enhanced homepage */
+.hero-new{
+  background:#f1f5e8;
+  position:relative;
+  min-height:475px;
+  padding:55px 48px;
+  grid-template-columns:1.04fr .96fr;
+  gap:22px;
+  border:1px solid #e2eadb;
+  box-shadow:0 20px 60px #163d2017;
+}
+.hero-new:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 10% 10%,#fff9d6aa,transparent 55%);
+  pointer-events:none;
+}
+.hero-new>div{position:relative}
+.hero-new h1{
+  font-family:Georgia,serif;
+  font-weight:700;
+  letter-spacing:-2px;
+  font-size:clamp(43px,5.2vw,72px);
+  line-height:1.04;
+}
+.hero-new p{font-size:16px;max-width:450px}
+.hero-new .eyebrow{font-size:11px;letter-spacing:1.7px}
+.hero-new .hero-art{
+  height:390px;
+  min-width:0;
+  border-radius:24px;
+  background-image:url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=900&q=80');
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+</style>
+</head>
+<body>
+
+<div class="strip">Fresh groceries &amp; everyday essentials delivered to your doorstep</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">Nainikaa's <span>Store</span></a>
+    <nav>
+      <a href="#categories">Categories</a>
+      <a href="#offers">Offers</a>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="pill">Free delivery over ₹499</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero hero-new">
+    <div>
+      <div class="eyebrow">Groceries &amp; Everyday Essentials</div>
+      <h1>Everything your home needs, delivered fresh.</h1>
+      <p>Shop daily essentials, snacks, and household favourites at honest prices — with fast delivery right to your door.</p>
+      <a class="btn" href="#products">Shop now</a>
+    </div>
+    <div class="hero-art"></div>
+  </section>
+
+  <section id="categories" class="section">
+    <h2>Shop by category</h2>
+    <p class="sub">Find what you need in seconds.</p>
+    <div class="categories">
+      <a class="category" href="#"><span class="emoji">🥬</span><b>Fresh Produce</b></a>
+      <a class="category" href="#"><span class="emoji">🍞</span><b>Bakery</b></a>
+      <a class="category" href="#"><span class="emoji">🥛</span><b>Dairy</b></a>
+      <a class="category" href="#"><span class="emoji">🧴</span><b>Household</b></a>
+    </div>
+  </section>
+
+  <section id="offers" class="section">
+    <h2>Today's offers</h2>
+    <p class="sub">Save more on your everyday shopping.</p>
+    <div class="offers">
+      <div class="offer">
+        <div>
+          <strong>Up to 30% off</strong>
+          <p>On fresh fruits &amp; vegetables</p>
+        </div>
+        <span>🥦</span>
+      </div>
+      <div class="offer">
+        <div>
+          <strong>Buy 1 Get 1</strong>
+          <p>On selected snacks &amp; beverages</p>
+        </div>
+        <span>🥤</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" class="section">
+    <h2>Popular products</h2>
+    <p class="sub">Customer favourites, restocked daily.</p>
+    <div class="grid">
+
+      <div class="product">
+        <div class="visual">
+          <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&q=80" alt="Red Apples">
+        </div>
+        <div class="info">
+          <span class="tag">Fresh</span>
+          <h3>Red Apples</h3>
+          <div class="small">1 kg · crisp &amp; sweet</div>
+          <div class="price">₹149 <del>₹179</del></div>
+          <div class="notice">In stock</div>
+        </div>
+      </div>
+
+      <div class="product">
+        <div class="visual">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&q=80" alt="Whole Wheat Bread">
+        </div>
+        <div class="info">
+          <span class="tag">Bakery</span>
+          <h3>Whole Wheat Bread</h3>
+          <div class="small">400 g · freshly baked</div>
+          <div class="price">₹45 <del>₹55</del></div>
+          <div class="notice">In stock</div>
+        </div>
+      </div>
+
+      <div class="product">
+        <div class="visual">
+          <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400&q=80" alt="Full Cream Milk">
+        </div>
+        <div class="info">
+          <span class="tag">Dairy</span>
+          <h3>Full Cream Milk</h3>
+          <div class="small">1 L · farm fresh</div>
+          <div class="price">₹68 <del>₹72</del></div>
+          <div class="notice">In stock</div>
+        </div>
+      </div>
+
+      <div class="product">
+        <div class="visual">
+          <img src="https://images.unsplash.com/photo-1585421514738-01798e348b17?w=400&q=80" alt="Dish Wash Liquid">
+        </div>
+        <div class="info">
+          <span class="tag">Household</span>
+          <h3>Dish Wash Liquid</h3>
+          <div class="small">750 ml · lemon</div>
+          <div class="price">₹99 <del>₹120</del></div>
+          <div class="notice">In stock</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="about">
+      <div>
+        <h2>About Nainikaa's Store</h2>
+        <p>We're a neighbourhood store with a simple promise: fresh products, fair prices, and friendly service. Every order is packed with care and delivered quickly so your family gets the best.</p>
+      </div>
+      <div>
+        <h3>Why shop with us?</h3>
+        <ul>
+          <li>Fresh stock every day</li>
+          <li>Fast, reliable delivery</li>
+          <li>Honest, transparent pricing</li>
+          <li>Easy returns &amp; support</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <h3>Nainikaa's Store</h3>
+      <p>Groceries &amp; everyday essentials, delivered fresh.</p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p>Email: <a href="mailto:hello@nainikaas.store">hello@nainikaas.store</a><br>
+      Phone: <a href="tel:+910000000000">+91 00000 00000</a></p>
+    </div>
+    <div>
+      <h3>Quick links</h3>
+      <p><a href="#categories">Categories</a><br>
+      <a href="#offers">Offers</a><br>
+      <a href="#products">Products</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
